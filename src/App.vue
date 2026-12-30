@@ -5,16 +5,18 @@
         <a class="skip-link" href="#main-content">跳到正文</a>
         <Header />
         <SearchOverlay />
-        <main id="main-content" class="main-content" tabindex="-1"><router-view /></main>
-        <button
-          v-show="showBackToTop"
-          class="back-top-btn"
-          @click="scrollToTop"
-          aria-label="回到顶部"
-          title="回到顶部"
-        >
-          ↑
-        </button>
+        <div class="content-area">
+          <main id="main-content" class="main-content" tabindex="-1"><router-view /></main>
+          <button
+            v-show="showBackToTop"
+            class="back-top-btn"
+            @click="scrollToTop"
+            aria-label="回到顶部"
+            title="回到顶部"
+          >
+            ↑
+          </button>
+        </div>
         <Footer />
       </div>
     </ErrorBoundary>
@@ -73,6 +75,11 @@ onUnmounted(() => {
   display: flex;
   flex-direction: column;
 }
+.content-area {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
 .main-content {
   flex: 1;
   min-width: 0;
@@ -89,8 +96,10 @@ onUnmounted(() => {
   top: 12px;
 }
 .back-top-btn {
-  position: fixed;
-  right: 24px;
+  position: sticky;
+  align-self: flex-end;
+  margin-right: 24px;
+  margin-top: -44px;
   bottom: 24px;
   width: 44px;
   height: 44px;
@@ -103,7 +112,7 @@ onUnmounted(() => {
 }
 @media (max-width: 760px) {
   .back-top-btn {
-    right: 16px;
+    margin-right: 16px;
     bottom: 82px;
   }
 }
